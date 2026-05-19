@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | Time tracking dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <main class="dashboard">
+    <!-- Profile Card -->
+    <article class="profile-card">
+      <header class="profile-card__header">
+        <img src="images/image-jeremy.png" alt="Jeremy Robson" class="profile-card__image">
+        <div>
+          <p class="profile-card__description">
+            Report for
+          </p>
+          <h1 class="profile-card__title">
+            Jeremy Robson
+          </h1>
+        </div>
+      </header>
+      <!-- Timeframe Buttons -->
+      <nav aria-label="Timeframe filter">
+        <ul class="profile-card__filters">
+          <li>
+            <button type="button" class="profile-card__button" data-timeframe="daily" aria-pressed="true">
+              Daily
+            </button>
+          </li>
+          <li>
+            <button type="button" class="profile-card__button" data-timeframe="weekly" aria-pressed="false">
+              Weekly
+            </button>
+          </li>
+          <li>
+            <button type="button" class="profile-card__button" data-timeframe="monthly" aria-pressed="false">
+              Monthly
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </article>
+    <!-- Cards Container -->
+    <section class="dashboard__cards" id="cards-container" aria-label="Time tracking cards"></section>
+    <!-- Template -->
+    <template id="card-template">
+      <article class="card">
+        <img class="card__icon" alt="">
+        <div class="card__content">
+          <header class="card__header">
+            <h2 class="card__title"></h2>
+            <img src="images/icon-ellipsis.svg" alt="" class="card__ellipsis">
+          </header>
+          <div class="card__body">
+            <p class="card__hours"></p>
+            <p class="card__previous"></p>
+          </div>
+        </div>
+      </article>
+    </template>
+  </main>
+</body>
+</html>
