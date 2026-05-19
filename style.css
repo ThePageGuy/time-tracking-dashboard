@@ -1,0 +1,333 @@
+/* =========================
+   RESET
+========================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================
+   VARIABLES
+========================= */
+
+:root {
+
+    /* Colors */
+    --blue-300: hsl(195, 74%, 62%);
+    --green-400: hsl(145, 58%, 55%);
+    --orange-300: hsl(15, 100%, 70%);
+    --pink-400: hsl(348, 100%, 68%);
+    --purple-500: hsl(235, 45%, 61%);
+    --purple-600: hsl(246, 80%, 60%);
+    --purple-700: hsl(264, 64%, 52%);
+    --yellow-300: hsl(43, 84%, 65%);
+
+    --navy-200: hsl(236, 100%, 87%);
+    --navy-900: hsl(235, 46%, 20%);
+    --navy-950: hsl(226, 43%, 10%);
+
+    /* Typography */
+    --weight-300: 300;
+    --weight-400: 400;
+    --weight-500: 500;
+
+    /* Radius */
+    --radius-large: 1.25rem;
+    --radius-medium: 0.75rem;
+
+    /* Transition */
+    --transition-speed: 0.2s;
+}
+
+/* =========================
+   BASE
+========================= */
+
+body {
+    font-family: "Rubik", sans-serif;
+    background-color: var(--navy-950);
+
+    min-height: 100vh;
+
+    display: grid;
+    place-items: center;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.25rem;
+
+    padding: 1.25rem 0.75rem;
+}
+
+/* =========================
+   PROFILE CARD
+========================= */
+
+.profile-card {
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--navy-900);
+
+    border-radius: var(--radius-large);
+}
+
+.profile-card__header {
+    display: flex;
+    align-items: center;
+
+    gap: 1.25rem;
+
+    padding: 1.75rem 1.25rem;
+
+    background-color: var(--purple-600);
+
+    border-radius: var(--radius-large);
+}
+
+.profile-card__image {
+    width: 4.75rem;
+
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    border: 2px solid white;
+}
+
+.profile-card__description {
+    font-size: 0.9rem;
+
+    font-weight: var(--weight-300);
+
+    color: var(--navy-200);
+}
+
+.profile-card__title {
+    font-size: 1.25rem;
+
+    font-weight: var(--weight-400);
+
+    color: white;
+}
+
+.profile-card__filters {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 1.25rem 1.75rem;
+
+    list-style: none;
+}
+
+.profile-card__button {
+    border: none;
+    background-color: transparent;
+
+    color: var(--navy-200);
+
+    font: inherit;
+
+    cursor: pointer;
+
+    transition:
+        color var(--transition-speed) ease;
+}
+
+.profile-card__button:hover,
+.profile-card__button[aria-pressed="true"] {
+    color: white;
+}
+
+.profile-card__button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 0.25rem;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.dashboard__cards {
+    display: grid;
+
+    gap: 1.25rem;
+}
+
+.card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    overflow: hidden;
+
+    border-radius: var(--radius-large);
+}
+
+.card__icon {
+    position: absolute;
+
+    top: -0.625rem;
+    right: 0.625rem;
+}
+
+.card__content {
+    position: relative;
+
+    z-index: 1;
+
+    margin-top: 2.5rem;
+
+    padding: 1.75rem 1.25rem;
+
+    background-color: var(--navy-900);
+
+    border-radius: var(--radius-medium)
+                   var(--radius-medium)
+                   0
+                   0;
+
+    transition:
+        background-color var(--transition-speed) ease;
+}
+
+.card__content:hover {
+    background-color: var(--purple-500);
+}
+
+.card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card__title {
+    font-size: 1rem;
+
+    font-weight: var(--weight-500);
+
+    color: white;
+}
+
+.card__ellipsis {
+    height: 0.375rem;
+}
+
+.card__body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card__hours {
+    font-size: 1.5rem;
+
+    font-weight: var(--weight-300);
+
+    color: white;
+}
+
+.card__previous {
+    font-size: 1rem;
+
+    font-weight: var(--weight-300);
+
+    color: var(--navy-200);
+}
+
+/* =========================
+   CARD COLORS
+========================= */
+
+.play {
+    background-color: var(--blue-300);
+}
+
+.exercise {
+    background-color: var(--green-400);
+}
+
+.work {
+    background-color: var(--orange-300);
+}
+
+.study {
+    background-color: var(--pink-400);
+}
+
+.social {
+    background-color: var(--purple-700);
+}
+
+.selfcare {
+    background-color: var(--yellow-300);
+}
+
+/* =========================
+   MEDIA QUERY
+========================= */
+
+@media (min-width: 760px) {
+
+    .dashboard {
+        flex-direction: row;
+    }
+
+    .profile-card {
+        justify-content: space-between;
+
+        max-width: 11.25rem;
+    }
+
+    .profile-card__header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-card__title {
+        font-size: 2rem;
+    }
+
+    .profile-card__filters {
+        flex-direction: column;
+
+        gap: 0.75rem;
+    }
+
+    .dashboard__cards {
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+    .card__body {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+
+}
